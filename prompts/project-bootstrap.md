@@ -308,24 +308,24 @@ Do not create these directories or documents preemptively.
 Before changing files:
 
 1. Determine whether the repository is new or already established.
-2. Inspect the existing directory structure, source code, dependency manifests, configuration, documentation, and test infrastructure.
+2. Inspect the relevant directory structure, source code, dependency manifests, configuration, documentation, and test infrastructure.
 3. Identify existing agent instruction files and follow their relevant conventions.
-4. Check the current Git state, including uncommitted changes.
-5. Identify the main functional responsibilities, external interfaces, and dependency relationships.
-6. Compare the available requirements and documentation with the actual implementation.
+4. Identify the main functional responsibilities, external interfaces, and dependency relationships.
+5. Compare the available requirements and documentation with the actual implementation.
 
 For existing repositories, preserve valid architecture and conventions. Do not reorganize the project simply to conform to this template.
 
-Do not overwrite existing work, discard local changes, or modify unrelated files.
+Understand files before modifying them. Preserve content and changes outside the requested scope, and do not overwrite existing work without first reviewing its purpose.
 
-## 5.2. Git and Repository Safety
+## 5.2. User-Managed Git Workflow
 
-- Inspect `git status` and relevant diffs before editing.
-- Preserve existing uncommitted changes, including changes that were not created by the current agent.
-- Keep modifications within the requested scope.
-- Do not run destructive operations such as `git reset --hard`, `git clean`, or equivalent commands without explicit authorization.
-- Do not commit, push, or rewrite Git history unless explicitly requested.
-- Do not overwrite existing files without first understanding their purpose and current contents.
+Git operations are managed manually by the user.
+
+- Do not stage files, create commits, push changes, create or switch branches, merge, rebase, stash, reset, clean, or rewrite Git history.
+- Do not run `git status` or inspect diffs as a mandatory routine step. Use read-only Git inspection only when it is materially necessary for the task.
+- Keep changes within the requested scope and avoid overwriting unrelated work.
+- Whenever a task modifies project files, finish by providing one concise, relevant commit message in **English**, in a copyable code block. The user will review and execute the commit manually.
+- Do not execute the suggested commit or provide a commit command unless requested.
 
 ## 5.3. Session Start: Context Retrieval
 
@@ -335,7 +335,7 @@ At the beginning of a coding session:
 2. Check the specifications index, when present.
 3. Open only the specification relevant to the current task.
 4. Inspect the corresponding source code and tests.
-5. Consult the changelog or Git history only when investigating historical decisions, regressions, or empirical findings.
+5. Consult the changelog when historical context is needed. Inspect Git history only when it materially helps answer the task; do not perform routine Git checks.
 
 Do not depend on previous conversations to recover essential project knowledge.
 
@@ -470,5 +470,6 @@ For all subsequent tasks:
 - Record significant architectural or empirical knowledge.
 - Keep global instructions concise and avoid duplicating documentation.
 - Validate the actual result and report what was and was not tested.
+- Whenever files are modified, provide a concise suggested commit message in English for the user to execute manually. Never create the commit yourself.
 
 The goal is not to maximize the amount of architecture or documentation. It is to maintain a software project that remains understandable, testable, and maintainable by both humans and AI agents, across sessions and development tools.
