@@ -317,15 +317,13 @@ For existing repositories, preserve valid architecture and conventions. Do not r
 
 Understand files before modifying them. Preserve content and changes outside the requested scope, and do not overwrite existing work without first reviewing its purpose.
 
-## 5.2. User-Managed Git Workflow
+## 5.2. Git Workflow
 
-Git operations are managed manually by the user.
+The user manages Git operations and performs commits manually.
 
-- Do not stage files, create commits, push changes, create or switch branches, merge, rebase, stash, reset, clean, or rewrite Git history.
-- Do not run `git status` or inspect diffs as a mandatory routine step. Use read-only Git inspection only when it is materially necessary for the task.
-- Keep changes within the requested scope and avoid overwriting unrelated work.
-- Whenever a task modifies project files, finish by providing one concise, relevant commit message in **English**, in a copyable code block. The user will review and execute the commit manually.
-- Do not execute the suggested commit or provide a commit command unless requested.
+- Do not perform Git operations unless the user explicitly requests them.
+- The user may request assistance with Git tasks, including investigating or resolving merge conflicts.
+- Whenever project files are modified, provide a concise, relevant commit message in **English**, in a copyable code block, for the user to execute manually.
 
 ## 5.3. Session Start: Context Retrieval
 
