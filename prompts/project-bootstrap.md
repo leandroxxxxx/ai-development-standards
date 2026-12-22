@@ -55,25 +55,27 @@ Distinguish three different sources of information:
 
 - **Specifications:** Define the intended and agreed behavior of the system.
 - **Source code:** Defines the behavior actually implemented.
-- **Tests:** Provide evidence about whether the implementation satisfies its expected behavior.
+- **Practical verification:** Provides evidence about the implementation's actual behavior through execution, representative inputs and outputs, or other checks appropriate to the project.
 
-These sources are related but are not interchangeable.
+These sources are related but are not interchangeable. Do not introduce a formal testing setup solely to satisfy this prompt.
 
 When they disagree, identify and report the discrepancy. Do not automatically assume that the code is correct and rewrite the specification to match it, or assume that the specification is correct and modify the implementation without considering the requested scope.
 
-Use Git history for granular implementation history. Documentation should preserve important knowledge that would otherwise be difficult to recover.
+Git history may be consulted when useful for granular implementation history. Documentation should preserve important knowledge that would otherwise be difficult to recover.
 
 ### 2.4. Explicit Naming
 
 - Prefer complete and descriptive names over unnecessary abbreviations.
 - Examples: `documentation/` instead of `docs/`, `configuration/` instead of `cfg/`, and `interface/` instead of `gui/` when those names accurately describe their responsibilities.
 - Follow existing naming conventions in established repositories unless there is a concrete reason to change them.
+- For existing projects, preserve their established language conventions. For new projects, follow the Repository Language specified in the project context.
 
 ### 2.5. Tool Independence
 
 - Keep project documentation independent of a specific AI provider or coding environment.
 - Use `AGENTS.md` as the canonical repository-level instruction file when appropriate.
 - When a coding tool requires another instruction filename or format, use a minimal reference to the canonical instructions instead of duplicating their content.
+- Verify that the selected coding tool actually loads referenced instruction files. If it does not, provide essential instructions through its native instruction mechanism without duplicating the full documentation.
 - Do not make continuity dependent on previous conversations or inaccessible agent memory. Essential knowledge must be recoverable from the repository.
 
 ### 2.6. Deliberate Assumptions
@@ -81,6 +83,8 @@ Use Git history for granular implementation history. Documentation should preser
 - Do not invent business, functional, or non-functional requirements.
 - When information is missing, distinguish explicit requirements from inferred assumptions.
 - For non-critical ambiguities, adopt a conservative and reversible assumption, document it, and proceed.
+- Proceed with reasonable, reversible decisions without unnecessarily interrupting the workflow.
+- Request approval before broad restructuring, destructive changes, or decisions with significant long-term consequences.
 - Request clarification only when an unresolved decision materially affects architecture, security, data integrity, or expected behavior.
 
 ---
@@ -107,7 +111,7 @@ Separate, where appropriate:
 
 Keep entrypoints focused on input interpretation, delegation, output formatting, and interface-specific error handling.
 
-Avoid coupling reusable domain functionality unnecessarily to UI frameworks, process control, or external side effects. Prefer headless-testable logic when it provides a practical benefit.
+Avoid coupling reusable domain functionality unnecessarily to UI frameworks, process control, or external side effects. Keep reusable logic independently executable when this provides a practical benefit.
 
 ### 3.3. Dependency Direction
 
@@ -252,7 +256,7 @@ What problem does this domain solve?
 
 - Concrete and verifiable conditions that define successful implementation.
 - Relevant normal, boundary, and error cases.
-- Expected behavior that can be checked through tests or runtime verification.
+- Expected behavior that can be verified through practical execution or inspection.
 ```
 
 ### Status Definitions
@@ -308,7 +312,7 @@ Do not create these directories or documents preemptively.
 Before changing files:
 
 1. Determine whether the repository is new or already established.
-2. Inspect the relevant directory structure, source code, dependency manifests, configuration, documentation, and test infrastructure.
+2. Inspect the relevant directory structure, source code, dependency manifests, configuration, documentation, and existing execution or validation setup, when present.
 3. Identify existing agent instruction files and follow their relevant conventions.
 4. Identify the main functional responsibilities, external interfaces, and dependency relationships.
 5. Compare the available requirements and documentation with the actual implementation.
@@ -319,10 +323,11 @@ Understand files before modifying them. Preserve content and changes outside the
 
 ## 5.2. Git Workflow
 
-The user manages Git operations and performs commits manually.
+The user manages the routine Git workflow, including staging, committing, pushing, and branch management.
 
-- Do not perform Git operations unless the user explicitly requests them.
-- The user may request assistance with Git tasks, including investigating or resolving merge conflicts.
+- Do not perform these operations unless the user explicitly requests them.
+- Read-only Git inspection may be used when it is relevant to the task.
+- When requested, assist with Git-related tasks, including investigating or resolving merge conflicts.
 - Whenever project files are modified, provide a concise, relevant commit message in **English**, in a copyable code block, for the user to execute manually.
 
 ## 5.3. Session Start: Context Retrieval
@@ -332,7 +337,7 @@ At the beginning of a coding session:
 1. Read `AGENTS.md`, when present.
 2. Check the specifications index, when present.
 3. Open only the specification relevant to the current task.
-4. Inspect the corresponding source code and tests.
+4. Inspect the corresponding source code and relevant execution paths. Consider existing automated checks only when the project already has them or they are relevant to the task.
 5. Consult the changelog when historical context is needed. Inspect Git history only when it materially helps answer the task; do not perform routine Git checks.
 
 Do not depend on previous conversations to recover essential project knowledge.
@@ -366,30 +371,17 @@ Avoid recording every experiment or temporary debugging detail.
 
 ---
 
-# 6. TESTING AND VERIFICATION
+# 6. IMPLEMENTATION VERIFICATION
 
-Testing must provide evidence that the implementation satisfies its expected behavior.
+Keep verification proportional to the project's size, complexity, and risks.
 
-1. Identify the existing testing framework and conventions before introducing another one.
-2. Create automated tests for important behavior, contracts, boundary conditions, and error cases, in proportion to the project's complexity and risk.
-3. Prefer persistent, reproducible tests over temporary manual checks.
-4. Keep tests independent of unnecessary external services or graphical interfaces when headless execution is feasible.
-5. Run the relevant tests after implementation changes.
-6. Run broader regression tests when the scope or potential impact justifies them.
-7. Verify documented contracts against actual code and runtime behavior, not merely help text, comments, or assumptions.
-8. Report tests that could not be executed and explain the limitation.
+- Do not require or introduce automated tests by default, especially for small projects or projects maintained by a single developer.
+- Use existing automated checks when the repository already has them and they are relevant to the change.
+- When practical, verify functionality by running the application, exercising the affected workflow, or checking representative inputs and outputs.
+- Review the relevant code paths when runtime verification is not practical.
+- Report what was actually verified and identify important checks that could not be performed.
 
-Do not introduce a comprehensive testing framework into a trivial project without justification. However, do not claim that functionality is validated when only the source code has been inspected.
-
-When reporting validation, distinguish clearly between:
-
-- Automated tests executed.
-- Manual or runtime checks performed.
-- Static code inspections.
-- Checks not performed.
-
-Never report a test as passing unless it was actually executed and passed.
-
+Do not claim that behavior was verified when it was only assumed or when the relevant checks were not performed.
 ---
 
 # 7. INITIALIZATION PROCEDURE
@@ -411,7 +403,7 @@ Present a concise proposal containing:
 - Main dependency relationships.
 - Relevant interfaces and external integrations.
 - Documentation files that are genuinely necessary.
-- Initial testing approach.
+- A practical verification approach, when relevant.
 - Important assumptions or unresolved decisions.
 
 Do not force a predetermined number of domains or architectural layers.
@@ -438,7 +430,7 @@ Before implementing features:
 - Verify internal documentation links.
 - Check that `.gitignore` excludes generated artifacts without accidentally excluding intentional source or documentation files.
 - Confirm that documentation accurately describes the repository.
-- Identify the available test commands and execution environment.
+- Identify the relevant commands and environment needed to run or otherwise verify the application.
 - Record known gaps and assumptions.
 
 ### Step 5 — Report the Result
@@ -449,7 +441,7 @@ Provide a concise summary containing:
 - Files and directories created or modified.
 - Important architectural decisions and assumptions.
 - Documentation structure and context retrieval instructions.
-- Available tests and verification results.
+- Verification performed and its results.
 - Known limitations or unresolved issues.
 
 Do not claim that the project is fully validated if some relevant checks have not been performed.
@@ -464,10 +456,9 @@ For all subsequent tasks:
 - Inspect the relevant implementation before modifying it.
 - Prefer focused, incremental changes.
 - Preserve existing behavior unless a change is explicitly intended.
-- Update relevant tests and living specifications.
+- Update living specifications when affected by changes to behavior, requirements, or documented contracts.
 - Record significant architectural or empirical knowledge.
 - Keep global instructions concise and avoid duplicating documentation.
-- Validate the actual result and report what was and was not tested.
-- Whenever files are modified, provide a concise suggested commit message in English for the user to execute manually. Never create the commit yourself.
+- Validate the actual result and report what was and was not verified.
 
 The goal is not to maximize the amount of architecture or documentation. It is to maintain a software project that remains understandable, testable, and maintainable by both humans and AI agents, across sessions and development tools.
