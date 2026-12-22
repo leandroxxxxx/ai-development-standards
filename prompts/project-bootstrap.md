@@ -25,7 +25,7 @@ Use the following information as the initial project brief. Empty or unspecified
 - **Repository Language:** `[ENGLISH BY DEFAULT, OR SPECIFY ANOTHER LANGUAGE]`
 - **Additional Requirements:** `[OPTIONAL]`
 
-When working with an existing repository, prioritize evidence found in its source code, configuration, tests, and documentation. Do not assume that the brief describes the current implementation accurately.
+When working with an existing repository, prioritize evidence found in its source code, configuration, available validation evidence, and documentation. Do not assume that the brief describes the current implementation accurately.
 
 ---
 
@@ -177,7 +177,7 @@ Include only information that applies across the project:
 - Brief project purpose and technical environment.
 - Important global invariants and constraints.
 - General coding and architecture conventions.
-- Repository-specific development and testing instructions.
+- Repository-specific development, execution, and verification instructions.
 - Context retrieval and documentation maintenance rules.
 - Important commands needed to work with the project.
 
@@ -337,7 +337,7 @@ At the beginning of a coding session:
 1. Read `AGENTS.md`, when present.
 2. Check the specifications index, when present.
 3. Open only the specification relevant to the current task.
-4. Inspect the corresponding source code and relevant execution paths. Consider existing automated checks only when the project already has them or they are relevant to the task.
+4. Inspect the corresponding source code and relevant execution paths. Use existing project-specific validation mechanisms when they are available and relevant to the task.
 5. Consult the changelog when historical context is needed. Inspect Git history only when it materially helps answer the task; do not perform routine Git checks.
 
 Do not depend on previous conversations to recover essential project knowledge.
@@ -359,7 +359,7 @@ When implementation and specification disagree, determine whether the implementa
 
 Document findings that would be difficult to recover from the source code alone, including:
 
-- Approaches that were tested and failed.
+- Approaches that were tried and found ineffective.
 - Important parameter limitations.
 - Measured thresholds and performance characteristics.
 - Non-obvious edge cases.
@@ -461,4 +461,4 @@ For all subsequent tasks:
 - Keep global instructions concise and avoid duplicating documentation.
 - Validate the actual result and report what was and was not verified.
 
-The goal is not to maximize the amount of architecture or documentation. It is to maintain a software project that remains understandable, testable, and maintainable by both humans and AI agents, across sessions and development tools.
+The goal is not to maximize the amount of architecture or documentation. It is to maintain a software project that remains understandable, verifiable, and maintainable by both humans and AI agents, across sessions and development tools.
