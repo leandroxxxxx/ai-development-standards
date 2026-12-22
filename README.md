@@ -28,7 +28,7 @@ It guides the agent through:
 - Lightweight, living documentation.
 - Context retrieval and continuity across development sessions.
 - Git repository safety and change management.
-- Automated testing and implementation verification.
+- Practical implementation verification appropriate to the project's size and complexity.
 - Incremental project evolution without unnecessary complexity.
 
 The prompt is designed to work with different AI coding tools and can be adapted to new or existing repositories.
