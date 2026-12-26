@@ -55,9 +55,10 @@ Distinguish three different sources of information:
 
 - **Specifications:** Define the intended and agreed behavior of the system.
 - **Source code:** Defines the behavior actually implemented.
-- **Practical verification:** Provides evidence about the implementation's actual behavior through execution, representative inputs and outputs, or other checks appropriate to the project.
+- **Tests:** Provide repeatable evidence about whether the implementation satisfies its expected behavior.
+- **Runtime verification:** Provides additional evidence about actual behavior through execution and representative inputs and outputs.
 
-These sources are related but are not interchangeable. Do not introduce a formal testing setup solely to satisfy this prompt.
+These sources are related but are not interchangeable. Use unit tests as the default for verifying implemented behavior, complemented by runtime checks when appropriate.
 
 When they disagree, identify and report the discrepancy. Do not automatically assume that the code is correct and rewrite the specification to match it, or assume that the specification is correct and modify the implementation without considering the requested scope.
 
@@ -111,7 +112,7 @@ Separate, where appropriate:
 
 Keep entrypoints focused on input interpretation, delegation, output formatting, and interface-specific error handling.
 
-Avoid coupling reusable domain functionality unnecessarily to UI frameworks, process control, or external side effects. Keep reusable logic independently executable when this provides a practical benefit.
+Avoid coupling reusable domain functionality unnecessarily to UI frameworks, process control, or external side effects. Keep core logic independently executable and straightforward to unit test when practical.
 
 ### 3.3. Dependency Direction
 
@@ -256,7 +257,7 @@ What problem does this domain solve?
 
 - Concrete and verifiable conditions that define successful implementation.
 - Relevant normal, boundary, and error cases.
-- Expected behavior that can be verified through practical execution or inspection.
+- Expected behavior that can be verified through unit tests and, where appropriate, runtime checks.
 ```
 
 ### Status Definitions
@@ -337,7 +338,7 @@ At the beginning of a coding session:
 1. Read `AGENTS.md`, when present.
 2. Check the specifications index, when present.
 3. Open only the specification relevant to the current task.
-4. Inspect the corresponding source code and relevant execution paths. Use existing project-specific validation mechanisms when they are available and relevant to the task.
+4. Inspect the corresponding source code, existing tests, and relevant execution paths. Add or update tests when the task changes implemented behavior.
 5. Consult the changelog when historical context is needed. Inspect Git history only when it materially helps answer the task; do not perform routine Git checks.
 
 Do not depend on previous conversations to recover essential project knowledge.
@@ -371,15 +372,17 @@ Avoid recording every experiment or temporary debugging detail.
 
 ---
 
-# 6. IMPLEMENTATION VERIFICATION
+# 6. TESTING AND VERIFICATION
 
-Keep verification proportional to the project's size, complexity, and risks.
+Treat unit tests as a standard part of implementation.
 
-- Do not require or introduce automated tests by default, especially for small projects or projects maintained by a single developer.
-- Use existing automated checks when the repository already has them and they are relevant to the change.
-- When practical, verify functionality by running the application, exercising the affected workflow, or checking representative inputs and outputs.
-- Review the relevant code paths when runtime verification is not practical.
-- Report what was actually verified and identify important checks that could not be performed.
+- Create or update unit tests by default when adding or changing functionality.
+- Follow the project's existing testing framework and conventions. If none exists, choose a lightweight, idiomatic option appropriate to the language and stack.
+- Cover expected behavior, important boundary conditions, and error handling without testing trivial implementation details.
+- Keep tests focused, deterministic, and maintainable.
+- Run the relevant tests after implementation changes and report the results.
+- Use runtime or manual verification as a complement when behavior involves user interfaces, external services, devices, or workflows that unit tests cannot adequately cover.
+- If a test cannot be created or executed, explain the reason and identify what remains unverified.
 
 Do not claim that behavior was verified when it was only assumed or when the relevant checks were not performed.
 ---
@@ -403,7 +406,7 @@ Present a concise proposal containing:
 - Main dependency relationships.
 - Relevant interfaces and external integrations.
 - Documentation files that are genuinely necessary.
-- A practical verification approach, when relevant.
+- The initial unit testing approach and relevant execution commands.
 - Important assumptions or unresolved decisions.
 
 Do not force a predetermined number of domains or architectural layers.
@@ -430,7 +433,7 @@ Before implementing features:
 - Verify internal documentation links.
 - Check that `.gitignore` excludes generated artifacts without accidentally excluding intentional source or documentation files.
 - Confirm that documentation accurately describes the repository.
-- Identify the relevant commands and environment needed to run or otherwise verify the application.
+- Identify the relevant commands and environment needed to run the application and its tests.
 - Record known gaps and assumptions.
 
 ### Step 5 — Report the Result
@@ -441,7 +444,7 @@ Provide a concise summary containing:
 - Files and directories created or modified.
 - Important architectural decisions and assumptions.
 - Documentation structure and context retrieval instructions.
-- Verification performed and its results.
+- Tests and verification performed, with their results.
 - Known limitations or unresolved issues.
 
 Do not claim that the project is fully validated if some relevant checks have not been performed.
@@ -456,9 +459,10 @@ For all subsequent tasks:
 - Inspect the relevant implementation before modifying it.
 - Prefer focused, incremental changes.
 - Preserve existing behavior unless a change is explicitly intended.
+- Create or update unit tests when implementation behavior changes.
 - Update living specifications when affected by changes to behavior, requirements, or documented contracts.
 - Record significant architectural or empirical knowledge.
 - Keep global instructions concise and avoid duplicating documentation.
-- Validate the actual result and report what was and was not verified.
+- Run relevant tests, validate the actual result, and report what was and was not verified.
 
 The goal is not to maximize the amount of architecture or documentation. It is to maintain a software project that remains understandable, verifiable, and maintainable by both humans and AI agents, across sessions and development tools.
