@@ -138,6 +138,18 @@ Avoid coupling reusable domain functionality unnecessarily to UI frameworks, pro
 - Never silently overwrite or mutate user configuration.
 - Make migrations and automatic configuration changes explicit.
 
+#### Environment-Specific Configuration
+
+- Use environment variables for settings that vary between machines or environments, such as local paths, credentials, service URLs, and runtime parameters.
+- When environment variables are used, provide a `.env.example` file documenting the required variables with placeholders or safe example values.
+- Keep actual `.env` files and other machine-specific configuration files out of version control. Ensure they are covered by `.gitignore`.
+- Never include real credentials, secrets, or private local paths in tracked example files.
+- Never overwrite an existing local `.env` file without explicit authorization.
+- Use a suitable environment-variable loading mechanism for the project's language and runtime; do not add a dependency solely for this purpose when native configuration facilities are sufficient.
+- Keep configuration simple. Use dedicated configuration files (JSON, YAML, TOML, etc.) when settings are structured or too complex for environment variables.
+- Document required environment variables and their purpose in the README.
+- For production, prefer the platform's or deployment environment's established secrets and configuration management mechanisms rather than relying on a committed file.
+
 ### 3.6. Non-Functional Requirements
 
 Consider performance, security, privacy, reliability, compatibility, accessibility, and scalability when they are relevant to the project.
